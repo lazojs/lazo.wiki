@@ -6,11 +6,11 @@ LAZO.app.defaultRoute = 'layout_component';
 LAZO.app.addRoutes({
     // the default layout will be applied to route response
     '': 'a_component', 
-    // the default layout will be applied to the route reponse
+    // the alternative_layout layout will be applied to the route reSponse
     'path1(/)': { layout: 'alternative_layout', component: 'a_component' },
     // no layout will be applied to the route response
     'path2(/)': { layout: false, component: 'c_component' }
-    // the foo method for c_component will be executed and 
+    // the foo action method for c_component will be executed and 
     // the default layout will be applied to route response
     'path3(/)': 'c_component#foo'
 });
