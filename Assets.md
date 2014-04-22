@@ -57,5 +57,13 @@ this.ctx.assets.app.name;
 </p>
 ```
 
+#### Template Output
+```html
+<p>
+    <img src="/app/assets/carl.png" alt="Carl" />
+    Carl is 101 years old.
+</p>
+```
+
 ### Defining a Custom AssetsProvider
 Check back later. Much, much later.
