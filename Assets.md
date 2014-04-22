@@ -3,7 +3,9 @@ define your own assets provider, but below is the default implementation in Lazo
 
 ### Default Assets Provider
 The default assets provider checks for `assets` directories in each component folder and in the `app` folder. It then
-resolves to subdirectories using the `accept-language` header. In the examples below `en-US` is used.
+resolves to subdirectories using the `accept-language` header. In the examples below `en-US` is used. `strings.json`
+is read into the assets property for the component or application. All other file names become assets property keys.
+The values for these properties are the file paths that are accessible from the client.
 
 #### Directory Structure
 ```shell
