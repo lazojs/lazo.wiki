@@ -65,5 +65,5 @@ this.ctx.assets.app.name;
 </p>
 ```
 
-### Defining a Custom AssetsProvider
+### Defining a Custom Assets Provider
 Check back later. Much, much later.
