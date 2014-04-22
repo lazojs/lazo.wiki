@@ -11,16 +11,13 @@ resolves to subdirectories using the `accept-language` header. In the examples b
     |- assets
         |- en-US
             strings.json
-            somefile.png
-            somefile.pdf
 
 |- components
     |- component_name
         |- assets
             |- en-US
                 strings.json
-                somefile.png
-                somefile.pdf
+                carl.png
 ```
 
 #### app/assets/strings.json
@@ -52,7 +49,10 @@ this.ctx.assets.app.name;
 
 ```html
 <!-- inside a view's template -->
-<p>{{assets.app.name}}} is {{assets.age}} years old.</p>
+<p>
+    <img src="{{assets.[carl.png]}}" alt="{{assets.app.name}}}" />
+    {{assets.app.name}}} is {{assets.age}} years old.
+</p>
 ```
 
 ### Defining a Custom AssetsProvider
