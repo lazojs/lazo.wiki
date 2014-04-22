@@ -1,0 +1,59 @@
+Lazo supports assets strings and files. Assets can be defined at the application or component level. You are free to
+define your own assets provider, but below is the default implementation in Lazo.
+
+### Default Assets Provider
+The default assets provider checks for `assets` directories in each component folder and in the `app` folder. It then
+resolves to subdirectories using the `accept-language` header. In the examples below `en-US` is used.
+
+#### Directory Structure
+```shell
+|- app
+    |- assets
+        |- en-US
+            strings.json
+            somefile.png
+            somefile.pdf
+
+|- components
+    |- component_name
+        |- assets
+            |- en-US
+                strings.json
+                somefile.png
+                somefile.pdf
+```
+
+#### app/assets/strings.json
+```javascript
+{
+    "name": "Carl"
+}
+```
+
+#### components/component_name/assets/strings.json
+```javascript
+{
+    "age": 101
+}
+```
+
+#### Accessing Assets
+Assets are part of a component's context. They are automatically serialized to a view's template context.
+
+```javascript
+// inside a view instance method
+this.ctl.ctx.assets.age;
+this.ctl.ctx.assets.app.name;
+
+// inside a controller instance method
+this.ctx.assets.age;
+this.ctx.assets.app.name;
+```
+
+```html
+<!-- inside a view's template -->
+<p>{{assets.app.name}}} is {{assets.age}} years old.</p>
+```
+
+### Defining a Custom AssetsProvider
+Check back later. Much, much later.
