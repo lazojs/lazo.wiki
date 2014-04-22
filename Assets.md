@@ -1,5 +1,5 @@
-Lazo supports assets strings and files. Assets can be defined at the application or component level. You are free to
-define your own assets provider, but below is the default implementation in Lazo.
+Lazo supports asset strings and files. Assets can be defined at the application or component level. You are free to
+define your own assets provider. The default implementation is described below.
 
 ### Default Assets Provider
 The default assets provider checks for `assets` directories in each component folder and in the `app` folder. It then
