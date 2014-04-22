@@ -2,4 +2,5 @@
 * [Getting Started](wiki/Getting-Started)
 * [Application Structure](wiki/Application-Structure)
 * [application.js](wiki/application.js)
+* [Routes](wiki/Routes)
 * [Assets](wiki/Assets)
