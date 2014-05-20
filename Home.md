@@ -4,4 +4,6 @@
 * [application.js](wiki/application.js)
 * [Routes](wiki/Routes)
 * [Assets](wiki/Assets)
+* [Components](wiki/Components)
+* [Views](wiki/Views)
 * [Node Modules](wiki/Node-Modules)
