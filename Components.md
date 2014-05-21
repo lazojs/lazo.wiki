@@ -136,6 +136,7 @@ this.ctx.setSharedData('some_key', 'a_value');
 
 // somewhere else in any controller
 this.ctx.getSharedData('some_key'); // returns 'a_value'
+```
 
 ### Controller Navigation
 A controller has the ability to navigate to a different view/template by calling an action. This will render the new
