@@ -6,4 +6,5 @@
 * [Assets](wiki/Assets)
 * [Components](wiki/Components)
 * [Views](wiki/Views)
+* [Layouts](wiki/Layouts)
 * [Node Modules](wiki/Node-Modules)

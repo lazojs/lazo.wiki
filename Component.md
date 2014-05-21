@@ -37,6 +37,7 @@ is not a function.
 [Lazo views](wiki/Views) are encapsulations of rendering logic and UI behavior. They are extended Backbone views
 that run on the client and server with defined life cycles. The hook point for executing DOM is `afterRender` this
 method executes on first page load after the views have been bound to the DOM and every time a view is rendered.
+View instances have a preoprty that contains reference to the controller that instantiated them, `ctl`.
 
 #### CSS
 Lazo automatically loads component CSS after application CSS has been loaded. CSS should be placed in the `client`
@@ -96,5 +97,106 @@ object. This will trigger a 500 error response and call the 500 error template.
 Actions can be mapped to [routes](wiki/Routes). In which case they are automatically executed for you when the route
 is matched. Actions can also be executed by calling the controller [`navigate`](#Navigating) method.
 
+### Context
+The component context is an object that persists data for the life of the component instance. It is uses as the mechanism
+that is used to maintain state between the client and server for a given page response or controller navigation.
 
+#### Serialization
+When the first page load is rendered on the server the context tree for the page is serialized for rehydration on
+the client. The context tree is comprised of the context objects for each component in the page request. However,
+only specific properties are serialized for each component context. Otherwise the entire object graph would have
+to be serialized.  The following sections describe the properties that are serialized.
 
+##### Models and Collections
+When models and collections are loaded they can optionally be added to the context object to ensure that they are
+persisted across environments for a page life cycle. The reserved names in the context object are `models` and
+`collections`.
+
+```javascript
+// inside of a controller method
+var self = this;
+
+this.loadModel('model_name', {
+    success: function (model) {
+        // this will be presisted between environments
+        self.ctx.models.any_name_you_like = model;
+    }
+});
+```
+
+##### Parameters
+Parameters are persisted.
+
+##### Shared Data
+If you would like to persist data that is accessible by any component it can be set using the context shared data API.
+
+```javascript
+// inside of a controller method
+this.ctx.setSharedData('some_key', 'a_value');
+
+// somewhere else in any controller
+this.ctx.getSharedData('some_key'); // returns 'a_value'
+
+### Controller Navigation
+A controller has the ability to navigate to a different view/template by calling an action. This will render the new
+output for the component inside of the component container and instantiate the associated view if one exists. This
+does not change the URL in the browser.
+
+```javascript
+// in a view instance in response to a user action
+// callbacks are optional
+this.ctl.navigate('action_name', {
+    success: function () {
+        console.log('SUCCESS!!!')
+    }
+});
+```
+
+### Composition
+A component can have child components. Child components are added using the `addChild` method. Children are added to
+component container. A component container can contain more than one component. Components in a container are rendered
+in the order they are added.
+
+```javascript
+// inside of a controller action method
+this.addChild('container_name', 'component_name', {
+    // query and path parameter are only passed to the root controller
+    // or the controller for a layout body
+    params: this.ctx.params,
+    success: function (ctl) {
+        // you can add as many children as you like
+        // and use any library you want to make managing
+        // async code easier; in this case we are just
+        // adding a single child so we can execue the callback
+        // for the controller action once the child has been added
+        options.success('index');
+    }
+});
+```
+
+```html
+<!-- parent controller template markup -->
+<div lazo-cmp-container="container_name"></div>
+```
+
+### Events
+A controller instance has [Backbone.Events](http://backbonejs.org/#Events) mixed in. The methods are noop’d on the
+server. It is best practice that child components do not have knowledge of their parent. However, a component
+instance does have knowledge of its children via the `children` in its controller.
+
+```javascript
+// inside of a parent controller method
+
+// components are positioned inside of container in the
+// order they are added
+var child = this.children.container_name[0];
+
+// listen for a child event inside of the parent
+child.on('some_event', function (message) {
+    // take some action in the parent controller
+});
+
+// inside of a child controller method
+var message = { foo: 1 };
+this.trigger('some_event', message);
+```
