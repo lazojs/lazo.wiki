@@ -30,11 +30,11 @@ Out of the box Lazo supports [Handlebars.js]( http://handlebarsjs.com/) and Unde
 view object property `templateEngine` is set to micro". Lazo also has an interface for supporting other template
 engines that return a string, which can be defined by your application.
 
-Templates are passed a context object that contains a reference to the component context, [assets](wiki/Assets),
+Templates are passed a context object that contains a reference to the component context, [assets](Assets),
 and any view property that is not a function.
 
 #### Views
-[Lazo views](wiki/Views) are encapsulations of rendering logic and UI behavior. They are extended Backbone views
+[Lazo views](Views) are encapsulations of rendering logic and UI behavior. They are extended Backbone views
 that run on the client and server with defined life cycles. The hook point for executing DOM is `afterRender`. This
 method executes on first page load after the views have been bound to the DOM and every time a view is rendered.
 View instances have a preoprty that contains reference to the controller that instantiated them, `ctl`.
@@ -94,7 +94,7 @@ The `error` callback accepts a single argument, an error object or a string. The
 object. This will trigger a 500 error response and call the 500 error template.
 
 #### Calling an Action
-Actions can be mapped to [routes](wiki/Routes). In which case they are automatically executed for you when the route
+Actions can be mapped to [routes](Routes). In which case they are automatically executed for you when the route
 is matched. Actions can also be executed by calling the controller [`navigate`](#Navigating) method.
 
 ### Context
