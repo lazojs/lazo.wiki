@@ -1,9 +1,9 @@
-A Component is an encapsulation of business logic that is comprise of CSS, HTML, and JavaScript. The end result of a
+A Component is an encapsulation of business logic that is comprised of CSS, HTML, and JavaScript. The end result of a
 component action is the rendering of markup.
 
 ### Directory Structure
-The components directory contains a sub directory for each component. Underneath each component directory there is a
-`views` directory and optional `client` and `server` directories.
+The `components` directory contains a sub directory for each component. Underneath each component directory there is a
+`views` directory, and optional `client` and `server` directories.
 
 ```shell
 |- components
@@ -21,21 +21,21 @@ The minimum requirement for a component is an index template file. `controller.j
 should only used if necessary.
 
 #### Controller
-`controller.js` contains the component’s business logic. This is where actions are defined and values are added
-to the component instance [`context`](#Context).
+`controller.js` contains the component’s business logic. This is where actions are defined and values such as models
+and collections are added to the component instance [`context`](#Context).
 
 #### Templates
 Out of the box Lazo supports [Handlebars.js]( http://handlebarsjs.com/) and Underscore.js
 [micro templates](http://underscorejs.org/#template). By default Lazo assumes Handlebars. To use a micro template the
-view object property ` templateEngine` is set to “micro”. Lazo also has an interface for supporting other template
+view object property `templateEngine` is set to micro". Lazo also has an interface for supporting other template
 engines that return a string, which can be defined by your application.
 
-Templates are passed a context object that contains a reference to the component context and any view property that
-is not a function.
+Templates are passed a context object that contains a reference to the component context, [assets](wiki/Assets),
+and any view property that is not a function.
 
 #### Views
 [Lazo views](wiki/Views) are encapsulations of rendering logic and UI behavior. They are extended Backbone views
-that run on the client and server with defined life cycles. The hook point for executing DOM is `afterRender` this
+that run on the client and server with defined life cycles. The hook point for executing DOM is `afterRender`. This
 method executes on first page load after the views have been bound to the DOM and every time a view is rendered.
 View instances have a preoprty that contains reference to the controller that instantiated them, `ctl`.
 
@@ -98,8 +98,8 @@ Actions can be mapped to [routes](wiki/Routes). In which case they are automatic
 is matched. Actions can also be executed by calling the controller [`navigate`](#Navigating) method.
 
 ### Context
-The component context is an object that persists data for the life of the component instance. It is uses as the mechanism
-that is used to maintain state between the client and server for a given page response or controller navigation.
+The component context is an object that persists data for the life of the component instance. It is used as the mechanism
+to maintain state between the client and server for a given page response or controller navigation.
 
 #### Serialization
 When the first page load is rendered on the server the context tree for the page is serialized for rehydration on
@@ -128,7 +128,7 @@ this.loadModel('model_name', {
 Parameters are persisted.
 
 ##### Shared Data
-If you would like to persist data that is accessible by any component it can be set using the context shared data API.
+If you would like to persist data that is accessible by any component this can be done by using the context shared data API.
 
 ```javascript
 // inside of a controller method
@@ -183,13 +183,12 @@ this.addChild('container_name', 'component_name', {
 ### Events
 A controller instance has [Backbone.Events](http://backbonejs.org/#Events) mixed in. The methods are noop’d on the
 server. It is best practice that child components do not have knowledge of their parent. However, a component
-instance does have knowledge of its children via the `children` in its controller.
+instance does have knowledge of its children via the `children` property in its controller.
 
 ```javascript
 // inside of a parent controller method
 
-// components are positioned inside of container in the
-// order they are added
+// get a reference to a child controller
 var child = this.children.container_name[0];
 
 // listen for a child event inside of the parent
