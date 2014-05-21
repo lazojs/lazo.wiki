@@ -22,7 +22,7 @@ should only used if necessary.
 
 #### Controller
 `controller.js` contains the component’s business logic. This is where actions are defined and values such as models
-and collections are added to the component instance [`context`](#Context).
+and collections are added to the component instance [`context`](#context).
 
 #### Templates
 Out of the box Lazo supports [Handlebars.js]( http://handlebarsjs.com/) and Underscore.js
@@ -95,7 +95,7 @@ object. This will trigger a 500 error response and call the 500 error template.
 
 #### Calling an Action
 Actions can be mapped to [routes](Routes). In which case they are automatically executed for you when the route
-is matched. Actions can also be executed by calling the controller [`navigate`](#Navigating) method.
+is matched. Actions can also be executed by calling the controller [`navigate`](#controller-navigation) method.
 
 ### Context
 The component context is an object that persists data for the life of the component instance. It is used as the mechanism
