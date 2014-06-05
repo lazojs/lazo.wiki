@@ -41,7 +41,15 @@ View instances have a preoprty that contains reference to the controller that in
 
 #### CSS
 Lazo automatically loads component CSS after application CSS has been loaded. CSS should be placed in the `client`
-directory or a sub directory of `client`.
+directory or a sub directory of `client`. 
+
+CSS can be scoped to component by using the component name attribute selector as follows:
+
+```css
+[lazo-cmp-name="component_name"] .some-class {
+    color: #333;
+}
+```
 
 #### Other JavaScript
 Other JavaScript can be loaded for component by adding it to a view or controller `define` statement as a dependency.
