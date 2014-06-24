@@ -1,0 +1,165 @@
+There are two configuration files for Lazo. Lazo will load these two files when the application is started.
+
+### app.json
+`app.json` is used to configure application level settings such as routes. `app.json` is a required file.
+
+#### Routes
+The `routes` property is used define the routes for an application.
+
+Lazo uses Backbone style [routes](http://backbonejs.org/#Router-routes). Routes are mapped to a component
+and an optional controller action for the component. `index` is the default action for a component. In addition
+to mapping to components routes can optionally map to layouts, which are applied to the route response. A default
+layout can be defined in `app.json` as well `{ defaultLayout: 'some_layout' }`.
+
+```javascript
+// set up routes
+{
+    "routes": {
+        "":                 { "component": "index", "servers": ["default", "another_server"] },
+        "here(/)":          { "component": "here" },
+        "there(/)":         { "component": "there" },
+        "everywhere(/)":    { "component": "everywhere", "layout": "fancy" },
+    }
+}
+```
+
+Routes can be targeted at particular server instances. If a `servers` array property is _not_ provided then
+the route is implicitly assigned to the `primary` server instance. If a `servers` array property _is_ provided
+then server instances, including the `primary`, must be explicitly specified as elements in the array.
+
+#### JavaScript and CSS
+Application level JavaScript and CSS can be defined using the `js` and `css` properties respectively.
+
+```javascript
+{
+    "css": ["/app/client/application.css"],
+    "js": ["/app/client/applications.js"]
+}
+```
+
+### conf.json
+`conf.json` is used to override and extend Lazo default settings . It is an optional file unlike `app/app.json`.
+A deep merge is done between application `conf.json` and Lazo defaults. Below is the default configuration set
+by Lazo.
+
+```javascript
+{
+    "server": {
+        "instances": {
+            "primary": {
+                "port": 8080
+            }
+        },
+        "monitor": {
+            "on": false,
+            "options": {}
+        },
+        "defaults": {
+            "timeout": {
+                "server": 30000,
+                "client": 30000
+            },
+            "maxBytes": 10485760,
+            "debug": false,
+            "state": {
+                "cookies": {
+                    "failAction": "log",
+                    "strictHeader": false
+                }
+            }
+        },
+        "maxSockets": 500
+    },
+    "requirejs": {
+        "shim": {
+            "handlebars": {
+                "exports": "Handlebars"
+            }
+        },
+        "paths": {}
+    },
+    "libPath": "/lib/optimized/lib.js"
+}
+```
+
+#### Server Instances
+Multiple servers can be instantiated using the `server.instances` property. These properties and the
+[`server.default`](#server-defaults) are used to create a [pack](http://hapijs.com/api#hapipack) of
+[Hapi](http://hapijs.com/) server instances. The server instances are responsible for responding to
+route requests with controller actions, handling CRUD operations for models and collections, and
+executing methods on the server.
+
+```javascript
+// add a server instance
+{
+    "server": {
+        "instances": {
+            "another_server": {
+                "port": 9000
+            }
+        }
+    }
+}
+```
+
+##### SSL
+Secure sockets layers can be defined for server instances using the `tls` property. `tls.key`
+and `tls.cert` paths should be relative to the application root directory or absolute paths.
+
+```javascript
+// add an ssl server instance
+{
+    "server": {
+        "instances": {
+            "ssl": {
+                "port": 443,
+                "tls": {
+                    "key": "cpf-key.pem",
+                    "cert": "cpf-cert.pem"
+                }
+            }
+        }
+    }
+}
+```
+
+#### Server Monitoring
+Lazo uses [Good](https://github.com/spumko/good) for monitoring a server [pack](http://hapijs.com/api#hapipack)).
+Options are passed directly to Good when registering the plugin. Monitoring is turned off by default and no default
+options are set by Lazo.
+
+```javascript
+// turn on monitoring
+{
+    "server": {
+        "monitor": {
+            "on": true,
+            "options": {
+                subscribers: {
+                    'console': ['ops', 'request', 'log', 'error']
+                }
+            }
+        }
+    }
+}
+
+#### Server Defaults
+The `server.defaults` values are merged in with each server instance. The order of precedence for merged values is
+application server instances, application defaults, Lazo server instances, and finally Lazo defaults.
+
+```javascript
+// decrease default timeouts
+{
+    "server": {
+        "defaults": {
+            "timeout": {
+                "server": 15000,
+                "client": 15000
+            }
+        }
+    }
+}
+```
+
+#### Module Loader Configuration
+The `requirejs` property is used to augment the configuration that Lazo creates for [RequireJS](http://requirejs.org/).
