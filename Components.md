@@ -27,7 +27,7 @@ and collections are added to the component instance [`context`](#context).
 #### Templates
 Out of the box Lazo supports [Handlebars.js]( http://handlebarsjs.com/) and Underscore.js
 [micro templates](http://underscorejs.org/#template). By default Lazo assumes Handlebars. To use a micro template the
-view object property `templateEngine` is set to micro". Lazo also has an interface for supporting other template
+view object property `templateEngine` is set to "micro". Lazo also has an interface for supporting other template
 engines that return a string, which can be defined by your application.
 
 Templates are passed a context object that contains a reference to the component context, [assets](Assets),
@@ -41,7 +41,7 @@ View instances have a preoprty that contains reference to the controller that in
 
 #### CSS
 Lazo automatically loads component CSS after application CSS has been loaded. CSS should be placed in the `client`
-directory or a sub directory of `client`. 
+directory or a sub directory of `client`.
 
 CSS can be scoped to a component by using the component name attribute selector as follows:
 
