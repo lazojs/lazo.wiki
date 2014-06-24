@@ -1,29 +1,31 @@
 There are two configuration files for Lazo. Lazo will load these two files when the application is started.
 
 ### app.json
-`app.json` is used to configure application level settings such as routes. `app.json` is a required file.
+`app/app.json` is used to configure application level settings such as routes. `app.json` is a required file.
 
 #### Routes
 The `routes` property is used define the routes for an application.
 
 Lazo uses Backbone style [routes](http://backbonejs.org/#Router-routes). Routes are mapped to a component
-and an optional controller action for the component. `index` is the default action for a component. In addition
-to mapping to components routes can optionally map to layouts, which are applied to the route response. A default
-layout can be defined in `app.json` as well `{ defaultLayout: 'some_layout' }`.
+and an optional controller action for the component. `index` is the default action methond for a component.
+In addition to mapping to components routes can optionally map to layouts, which are applied to the route
+response. A default layout can be defined in `app.json` as well `{ defaultLayout: 'some_layout' }`.
 
 ```javascript
-// set up routes
 {
+    // set up routes
     "routes": {
-        "":                 { "component": "index", "servers": ["default", "another_server"] },
-        "here(/)":          { "component": "here" },
-        "there(/)":         { "component": "there" },
+        "":                 { "component": "home", "servers": ["default", "another_server"] },
+        "here(/)":          "here",
+        "there(/)":         "there#someAction",
         "everywhere(/)":    { "component": "everywhere", "layout": "fancy" },
-    }
+    },
+    // define a default layout
+    "defaultLayout": "regular"
 }
 ```
 
-Routes can be targeted at particular server instances. If a `servers` array property is _not_ provided then
+A Route can be targeted at particular server instances. If a `servers` array property is _not_ provided then
 the route is implicitly assigned to the `primary` server instance. If a `servers` array property _is_ provided
 then server instances, including the `primary`, must be explicitly specified as elements in the array.
 
@@ -76,7 +78,7 @@ by Lazo.
                 "exports": "Handlebars"
             }
         },
-        "paths": {}
+        "paths": {} // these are merged in by Lazo at start
     },
     "libPath": "/lib/optimized/lib.js"
 }
@@ -103,7 +105,7 @@ executing methods on the server.
 ```
 
 ##### SSL
-Secure sockets layers can be defined for server instances using the `tls` property. `tls.key`
+A secure sockets layer can be defined for a server instance using the `tls` property. `tls.key`
 and `tls.cert` paths should be relative to the application root directory or absolute paths.
 
 ```javascript
@@ -124,7 +126,7 @@ and `tls.cert` paths should be relative to the application root directory or abs
 ```
 
 #### Server Monitoring
-Lazo uses [Good](https://github.com/spumko/good) for monitoring a server [pack](http://hapijs.com/api#hapipack)).
+Lazo uses [Good](https://github.com/spumko/good) for monitoring a server [pack](http://hapijs.com/api#hapipack).
 Options are passed directly to Good when registering the plugin. Monitoring is turned off by default and no default
 options are set by Lazo.
 
@@ -142,6 +144,7 @@ options are set by Lazo.
         }
     }
 }
+```
 
 #### Server Defaults
 The `server.defaults` values are merged in with each server instance. The order of precedence for merged values is
