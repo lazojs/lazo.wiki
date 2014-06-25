@@ -1,11 +1,12 @@
 Lazo uses templates to render views. A template can be anything that meets the following criteria.
 
-By default Lazo uses [Handlebars](http://handlebarsjs.com/). Underscore's
-[template engine](http://underscorejs.org/#template) is also available - "micro" is the name lookup.
-
 * It is environment agnostic, i.e., there are no dependencies on the browser or Node
 * It returns a string
 * It is able adhere to the Lazo template engine interface
+* It can be loaded via RequireJS in both Node and the browser
+
+By default Lazo uses [Handlebars](http://handlebarsjs.com/). Underscore's
+[template engine](http://underscorejs.org/#template) is also available - "micro" is the name lookup.
 
 ### Template Interface
 A template engine needs to be registered with Lazo before it can be used in the Lazo rendering life cycle.
