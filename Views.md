@@ -3,13 +3,14 @@ There are two types of Lazo views, the base view and a collection view, which is
 
 ### Base View
 This view is intended to work with the Lazo request and rendering life cycles. The primary differences between
-this view and a Backbone View are as follows:
+this view and a Backbone view are:
 
 * Key options are merged into the view instance, e.g., `ctl`
 * All view properties, with the exception of functions, are passed to the template rendering context
 * All code that relies on the DOM should be initialized in `afterRender`
 * Lazo data attributes are automatically added to a view's
-root element * `render` is defined and not intended to be overridden
+root element
+* `render` is defined and not intended to be overridden
 
 #### Methods and Properties
 The base view has properties and methods that provide hooks into the rendering life cycle making
@@ -29,7 +30,7 @@ date or currency formatting can be done here. The return value is the transforme
 
 ##### afterRender
 `afterRender` is called after a view has been rendered on the client or when a view is attached to server
-rendered content. Any client only code should initialized using this method.
+rendered content. Any client only code should be initialized using this method.
 
 ##### onRemove
 `onRemove` is called when a view is removed from the DOM.
@@ -37,7 +38,7 @@ rendered content. Any client only code should initialized using this method.
 ##### templateEngine
 This is the name of the template engine that compiles the template. The default is the default template engine
 for the application, which is [Handlebars](http://handlebarsjs.com/) unless otherwise specified. Any registered
-template engine can be used. For instance, if “micro” is specified then the Underscore's
+template engine can be used. For instance, if “micro” is specified then Underscore's
 [template engine](http://underscorejs.org/#template) will be used.
 
 ##### templateName
@@ -70,7 +71,7 @@ define(['lazoView', 'app/moment'], function (LazoView, moment) {
 
 ### Collection View
 The Lazo collection view is an extended Lazo base view. The Lazo collection view is designed to make it easier
-to render a collection of models. A Collection view can have 1 to _n_ collections associated to it.
+to render a collection of models. A Lazo collection view can have 1 to _n_ collections associated to it.
 
 #### Defining Collection Targets
 Collections are mapped to templates by adding the `lazo-collection-target` attribute to an element within a template
