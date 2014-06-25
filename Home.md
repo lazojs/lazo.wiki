@@ -8,5 +8,6 @@
 * [Components](wiki/Components)
 * [Models and Collections](wiki/Models-and-Collections)
 * [Views](wiki/Views)
+* [Templates](wiki/Templates)
 * [Layouts](wiki/Layouts)
 * [Node Modules](wiki/Node-Modules)
