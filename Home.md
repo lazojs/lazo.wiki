@@ -5,6 +5,7 @@
 * [Configuration](wiki/Configuration)
 * [Module Loader](wiki/Module-Loader)
 * [Assets](wiki/Assets)
+* [Combo Handling](wiki/Combo-Handling)
 * [Components](wiki/Components)
 * [Models and Collections](wiki/Models-and-Collections)
 * [Views](wiki/Views)
