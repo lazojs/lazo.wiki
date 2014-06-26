@@ -6,14 +6,13 @@ at the root of the site/application, "/".
 
 The combo handler is intended to work in conjunction with a static build process. For
 JavaScript files it is best practice to use the RequireJS
-[optimizer](http://requirejs.org/docs/optimization.html) to create a bundled file or files.
+[optimizer](http://requirejs.org/docs/optimization.html) to create a bundle file or files.
 Bundles can be as granular as desired provided that all resources are available to complete
-a given request. Files can be served from the application server or another server, e.g.,
-a CDN, or servers.
+a given request when combo handling is enabled. Files can be served from the application
+server or another server, e.g., a CDN, or servers.
 
 ### Implementing Combo Handling
-Placing the following file in an application directory, `app/bundle.js`,
-will extend the default combo handler.
+Placing `app/bundle.js` in an application directory will extend the default combo handler.
 
 ```javascript
 // example combo handler
@@ -38,10 +37,10 @@ define(['lazoBundler'], function (LazoBundler) {
 ```
 
 ### Combo Handler Methods
-The base combo handler has four methods to help make combo handling easier.
+The base combo handler has four methods to make combo handling easier.
 
 #### response
-This method is used to instruct Lazo what to JavaScript and CSS files to serve for a route.
+This method is used to instruct Lazo what JavaScript and CSS files to serve for a route.
 The expected response to the callback argument is an object that contains an array of JavaScript and CSS files.
 Files are served in order of elements in the array.
 
@@ -60,11 +59,17 @@ The default implementation returns the value of `libPath` set by [`conf.json`](w
 This value can be overridden in an application level `conf.json` or the method itself can be overridden.
 
 #### resolveBundleUrl
-By default this returns the URL is was passed. It can be overridden and used to modify bundle URLs as they
+By default this returns the URL it was passed. It can be overridden and used to modify bundle URLs as they
 are being set. A good used case is for prefixing URLs with a CDN host name.
 
 ```javascript
 {
+    cdn: 'http://some.cdn.com',
+
+    resolveBundleUrl: function (bundle) {
+        return this.cdn + '/' + bundle;
+    }
+
     response: function (route, uri, callback) {
         // pretend there are files listed in the arrays
         var bundles = { js: [], css: [] };
@@ -82,18 +87,44 @@ are being set. A good used case is for prefixing URLs with a CDN host name.
 ```
 
 #### getComponentDef
-This method returns a component definition for a route. If additional properties were added to route definition,
+This method returns a component definition for a route. If additional properties were added to a route definition,
 e.g., the path to the combo handled responses, for the route then these properties could be used at runtime to
 help determine `response` callback property values.
 
 ```javascript
+// example route definition in app.json with
+// extra properties used to define route bundles
 {
+    "routes": {
+        "": {
+            "component": "home",
+            "bundles": {
+                "js": ["app/bundles/home.js"],
+                "css": ["app/bundles/home.css"]
+            }
+        }
+    }
+}
+
+// example combo handler
+{
+
+    appBundles: {
+        js: ['app/bundles/app.js'],
+        css: ['app/bundles/app.css']
+    },
+
     response: function (route, uri, callback) {
         // in this case the route def has additional
         // properties that include the bundles, which
         // were created during a static build process,
         // to complete the request
-        callback(this.getComponentDef(route).bundles);
+        var routeBundles = this.getComponentDef(route).bundles;
+
+        callback({
+            js: this.appBundles.concat(routeBundles.js),
+            css: this.appBundles.concat(routeBundles.css)
+        });
     }
 }
 ```
