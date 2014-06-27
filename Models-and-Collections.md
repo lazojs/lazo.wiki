@@ -29,7 +29,7 @@ define(['lazoModel'], function (LazoModel) {
 
 ### Model Parameters
 Model instances are identified by their parameters. If a model is loaded with the same parameters hash
-as another model that was already loaded then a pointer to the already loaded model is returned.
+as another model that was already loaded then a pointer to the loaded model is returned.
 
 ### Loading a Model
 Models are loaded using the base Lazo controller methods `loadModel` and `loadCollection`.
@@ -98,10 +98,6 @@ define(['lazoSyncher', 'request'], function (LazoSyncher, request) {
         return {}; // format error response
     }
 
-    function checkCache(key) {
-        return {};
-    }
-
     return LazoSyncher.extend({
 
         fetch: function (options) {
@@ -120,7 +116,7 @@ define(['lazoSyncher', 'request'], function (LazoSyncher, request) {
                     return options.error(formatErrResp(err, resp, body))
                 }
 
-                // extract data from response body
+                // parse response body
                 data = JSON.parse(body);
                 // cache data for future requests
                 cache.set(uri, data);
