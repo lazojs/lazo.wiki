@@ -1,5 +1,7 @@
 Lazo executes the same component execution and rendering life cycle on both the client and the server.
 
+> Click on images to view larger versions
+
 ### First Route/Page Response
 Lazo renders the first page response on the server so that search engines can easily index a Lazo
 application/site without any additional efforts or technology.
