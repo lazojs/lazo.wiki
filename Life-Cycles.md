@@ -11,4 +11,4 @@ If a user’s browser supports
 [session history management](https://developer.mozilla.org/en-US/docs/Web/Guide/API/DOM/Manipulating_the_browser_history)
 then Lazo transitions to a single page application model executing component actions and rendering on the client.
 
-![Subsequent Route/Page Responses](https://github.com/walmartlabs/lazojs/wiki/img/subsequent-request-lifecycle.png)
+[![Subsequent Route/Page Responses](https://github.com/walmartlabs/lazojs/wiki/img/subsequent-request-lifecycle.png)](https://github.com/walmartlabs/lazojs/wiki/img/subsequent-request-lifecycle.png)
