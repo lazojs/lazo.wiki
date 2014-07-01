@@ -63,27 +63,35 @@ By default this returns the URL it was passed. It can be overridden and used to 
 are being set. A good used case is for prefixing URLs with a CDN host name.
 
 ```javascript
-{
-    cdn: 'http://some.cdn.com',
+define(['lazoBundler'], function (LazoBundler) {
 
-    resolveBundleUrl: function (bundle) {
-        return this.cdn + '/' + bundle;
-    }
+    'use strict';
 
-    response: function (route, uri, callback) {
-        // pretend there are files listed in the arrays
-        var bundles = { js: [], css: [] };
-        var self = this;
+    return LazoBundler.extend({
 
-        for (var k in bundles) {
-            _.map(bundles[k], function (bundle) {
-                return self.resolveBundleUrl(bundle);
-            });
+        cdn: 'http://some.cdn.com',
+
+        resolveBundleUrl: function (bundle) {
+            return this.cdn + '/' + bundle;
         }
 
-        callback(bundles);
-    }
-}
+        response: function (route, uri, callback) {
+            // pretend there are files listed in the arrays
+            var bundles = { js: [], css: [] };
+            var self = this;
+
+            for (var k in bundles) {
+                _.map(bundles[k], function (bundle) {
+                    return self.resolveBundleUrl(bundle);
+                });
+            }
+
+            callback(bundles);
+        }
+
+    });
+
+});
 ```
 
 #### getComponentDef
@@ -107,24 +115,31 @@ help determine `response` callback property values.
 }
 
 // example combo handler
-{
+define(['lazoBundler'], function (LazoBundler) {
 
-    appBundles: {
-        js: ['app/bundles/app.js'],
-        css: ['app/bundles/app.css']
-    },
+    'use strict';
 
-    response: function (route, uri, callback) {
-        // in this case the route def has additional
-        // properties that include the bundles, which
-        // were created during a static build process,
-        // to complete the request
-        var routeBundles = this.getComponentDef(route).bundles;
+    return LazoBundler.extend({
 
-        callback({
-            js: this.appBundles.concat(routeBundles.js),
-            css: this.appBundles.concat(routeBundles.css)
-        });
-    }
-}
+        appBundles: {
+            js: ['app/bundles/app.js'],
+            css: ['app/bundles/app.css']
+        },
+
+        response: function (route, uri, callback) {
+            // in this case the route def has additional
+            // properties that include the bundles, which
+            // were created during a static build process,
+            // to complete the request
+            var routeBundles = this.getComponentDef(route).bundles;
+
+            callback({
+                js: this.appBundles.concat(routeBundles.js),
+                css: this.appBundles.concat(routeBundles.css)
+            });
+        }
+
+    });
+
+});
 ```

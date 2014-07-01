@@ -121,14 +121,26 @@ persisted across environments for a page life cycle. The reserved names in the c
 `collections`.
 
 ```javascript
-// inside of a controller method
-var self = this;
+define(['lazoCtl'], function (LazoCtl) {
 
-this.loadModel('model_name', {
-    success: function (model) {
-        // this will be presisted between environments
-        self.ctx.models.any_name_you_like = model;
-    }
+    'use strict';
+
+    return LazoCtl.extend({
+
+        index: function (options) {
+            var self = this;
+
+            this.loadModel('model_name', {
+                success: function (model) {
+                    // this will be presisted between environments
+                    self.ctx.models.any_name_you_like = model;
+                    options.success('index');
+                }
+            });
+        }
+
+    });
+
 });
 ```
 
@@ -167,19 +179,32 @@ component container. A component container can contain more than one component. 
 in the order they are added.
 
 ```javascript
-// inside of a controller action method
-this.addChild('container_name', 'component_name', {
-    // query and path parameter are only passed to the root controller
-    // or the controller for a layout body
-    params: this.ctx.params,
-    success: function (ctl) {
-        // you can add as many children as you like
-        // and use any library you want to make managing
-        // async code easier; in this case we are just
-        // adding a single child so we can execue the callback
-        // for the controller action once the child has been added
-        options.success('index');
-    }
+define(['lazoCtl'], function (LazoCtl) {
+
+    'use strict';
+
+    return LazoCtl.extend({
+
+        index: function (options) {
+            var self = this;
+
+            this.addChild('container_name', 'component_name', {
+                // query and path parameter are only passed to the root controller
+                // or the controller for a layout body
+                params: this.ctx.params,
+                success: function (ctl) {
+                    // you can add as many children as you like
+                    // and use any library you want to make managing
+                    // async code easier; in this case we are just
+                    // adding a single child so we can execue the callback
+                    // for the controller action once the child has been added
+                    options.success('index');
+                }
+            });
+        }
+
+    });
+
 });
 ```
 

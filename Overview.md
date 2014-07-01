@@ -27,13 +27,14 @@ familiar, and realizing all SPA model benefits without coding for them.
 Lazo leverages common OSS projects:
 
 * [Node.js](http://nodejs.org/) is the foundation that Lazo on which is built.
+* [Hapi](http://hapijs.com/) is what powers the Lazo sever.
 * [Backbone.js](http://backbonejs.org/) provides structure and an API familiar to Backbone developers.
 * [RequireJS](http://requirejs.org/) is an AMD loader with support for dynamic loading, multiple contexts per environment,
 and an optimizer for bundling modules.
 * [Handlebars](http://handlebarsjs.com/) is the default template engine for Lazo. If Handlebars is not your cup of tea
 there is a pluggable API so you can easily drop in your favorite template library.
 * Lazo bundles [jQuery](http://jquery.com/) and [Underscore.js](http://underscorejs.org/) for easy DOM manipulation and
-functional programming at its finest. Don’t see your favorite library? Adding it to Lazo is a breeze.
+functional programming at its finest. Don’t see your favorite library? Adding it to your application is a breeze.
 
 ### Core Benefits
 
