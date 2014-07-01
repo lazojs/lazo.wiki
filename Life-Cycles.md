@@ -4,7 +4,7 @@ Lazo executes the same component execution and rendering life cycle on both the 
 Lazo renders the first page response on the server so that search engines can easily index a Lazo
 application/site without any additional efforts or technology.
 
-![First Route/Page Response](https://github.com/walmartlabs/lazojs/wiki/img/first-request-lifecycle.png)
+[![First Route/Page Response](https://github.com/walmartlabs/lazojs/wiki/img/first-request-lifecycle.png)](https://github.com/walmartlabs/lazojs/wiki/img/first-request-lifecycle.png)
 
 ### Subsequent Route/Page Responses
 If a user’s browser supports
