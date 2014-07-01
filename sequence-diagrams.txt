@@ -1,0 +1,43 @@
+https://www.websequencediagrams.com/
+
+title Lazo First Route/Page Request (Server Render) Life Cycle
+
+Browser->Lazo Server: Page Request
+Lazo Server->Lazo Server: Match Route
+loop Create & process component tree
+    Lazo Server->Component: Execute action
+    Component->Model: Fetch data
+    Component->View: Create view
+    Component->View: Resolve template & compile
+end
+Component->Lazo Server: Component tree (Context)
+Lazo Server->Renderer: Render HTML from component tree
+Lazo Server->Combo Handler: Get JS and CSS bundles from static build (production only)
+Lazo Server->Component: Serliaze context
+Lazo Server->Browser: HTML (Lazo client state (context))
+Browser->Lazo Client: Initialize
+loop Rehydrate from context (uses view, model, and collection object modules; does not execute code on server; uses static files (bundles in production))
+    Lazo Client->Model: Create models
+    Lazo Client->View: Create views
+    Lazo Client->View: resolve template and compile
+    Lazo Client->DOM: Attach view objects
+    View->DOM: After render executes (DOM code)
+end
+
+title Lazo Subsequent Route/Page Request (Client Render) Life Cycle
+
+Browser->Lazo Client: Page Request
+Lazo Client->Lazo Client: Match Route
+Lazo Client->Combo Handler: Get JS and CSS bundles from static build (production only)
+loop Create & process component tree
+    Lazo Client->Component: Execute action
+    Component->Model: Fetch data
+    Component->View: Create view
+    Component->View: Resolve template & compile
+end
+Component->Lazo Client: Component tree (Context)
+Lazo Client->Renderer: Render HTML from component tree
+loop Attach views to DOM and execute DOM code
+    Lazo Client->DOM: Attach view objects
+    View->DOM: After render executes (DOM code)
+end
