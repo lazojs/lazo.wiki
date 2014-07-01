@@ -2,11 +2,22 @@ Lazo uses [RequireJS](http://requirejs.org/) (AMD) for loading application modul
 loading of modules between  the client and the server. Node uses `require`, which follows the
 [CommonJS](http://wiki.commonjs.org/wiki/CommonJS) format. RequireJS will delegate to
 Node's `require` in the event that it cannot find a module. Node `require` will attempt to resolve modules
-from the script that started the process by traversing up the directory tree branch. In this case the script
+from the script that started the process by traversing up the directory tree. In this case the script
 that started the process is Lazo which resides where the Lazo node module was installed.
 
+### Resolving Node Modules
+If a server module fails to load the [Lazo loader](Module-Loader) will make a few different attempts to
+load the module using Node `require`. For instance, if you have a node module in `app/server/node_modules/some_module`
+the loader will expand the path from `app/server/some_module` to `ABSOLUTE_ PATH/app/server/some_module`.
+If that fails it will try `ABSOLUTE_PATH/app/server/node_modules/some_module`.
+
+> If a node module is global and `$NODE_PATH` is set then it can be loaded by id. Node core modules can also
+be loaded by id.
+
+<!--
+
 ### Why Should I Care?
-At some point during development you might to want to include node modules in server side code, e.g. model
+At some point during development you will to want to include node modules in server side code, e.g. model
 synchers. Since your application code may reside outside of the directory tree branch of the script, Lazo,
 that started the node process RequireJS and Node `require` may not be able to resolve the node module IDs to
 the physical location of the node module code. There are few different approaches to ensure that your node
@@ -68,3 +79,5 @@ PROS:
 CONS:
 * Makes revision control unnecessarily complicated and bloats your application source code
 * Defeats the purpose of NPM packaging and repository; prevents reuse of node modules across applications
+
+-->
