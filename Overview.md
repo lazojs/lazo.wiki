@@ -36,10 +36,6 @@ functional programming at its finest. Don’t see your favorite library? Adding 
 
 ### Core Benefits
 
-* **Intelligent Combo Handling:** Lazo comes out of the box with a default [combo handling](#) mechanism for bundling
-JavaScript and CSS at the request level. Lazo is smart enough to know what a client has already loaded, so it will remove
-these JavaScript modules from a request bundle.  These bundles are then cached on the server for subsequent requests.
-Don’t agree with this approach? That is fine the [API](#) is pluggable, so you are free to implement your own solution.
 * **Conditional tier rendering:** Lazo is able to render on both the [client](#) and [server](#). This allows Lazo to
 render the first page response on the server for a very fast [time to render](#). No more spinners. It then renders
 subsequent page requests on the client if the client supports pushstate.
