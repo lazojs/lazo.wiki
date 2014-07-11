@@ -46,7 +46,7 @@ on the server and point to it.
 * **Modular design:** Lazo follows a component MVC architecture. Components are self contained, reusable, nestable
 encapsulations of code, assets, and templates. This design allows developers to easily create complex UIs composed of
 nested views. We put the C in MV*. Yes we went there.
-* Stateless Server: No state for you.
+* **Stateless Server:** No state for you.
 * **Event Based Client:** Loose coupling is the way of the walk. Communication between all Lazo objects is
 [event based](Components#events). Lazo utilizes [BackBone.Events](http://backbonejs.org/#Events).
 * **i18n, I10n:** English is not the only language. Lazo makes internationalizing your application a breeze via
