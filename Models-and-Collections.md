@@ -9,6 +9,7 @@ the request to the Lazo syncher.
 > "Model" will be used to refer to both models and collections from this point forward.
 
 ```javascript
+// example model; the Lazo Collection module id is lazoCollection
 define(['lazoModel'], function (LazoModel) {
 
     'use strict';
