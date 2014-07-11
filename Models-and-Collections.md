@@ -27,6 +27,18 @@ define(['lazoModel'], function (LazoModel) {
 });
 ```
 
+### Directory Structure
+The `models` directory contains a sub directory for each model. Underneath each model directory there is an 
+optional `server` directory.
+
+```shell
+|- models
+    |- model_name
+        model.js or collection.js (optional if syncher exists) 
+        |- server (optional if model.js exists)
+           syncher.js         
+```
+
 ### Model Parameters
 Model instances are identified by their parameters. If a model is loaded with the same parameters hash
 as another model that was already loaded then a pointer to the loaded model is returned.
