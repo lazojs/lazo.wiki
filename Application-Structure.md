@@ -4,6 +4,8 @@ Lazo keeps your code organized by breaking your code up into three main director
 * `client` directories contain code that is only loaded and executed on the client, .e.g., CSS files or JavaScript widgets that rely on the DOM.
 * Code that resides outside of these directories is considered common code and will be loaded both on the server and the client.
 
+These naming conventions are used in conjunction with the Lazo [module loader]( Module-Loader). A further breakdown of these main directories can be seen in the [components]( Components#directory-structure), and [models documentation](Models-and-Collections/#directory-structure).
+
 ```shell
 /app
 Application level code such as application.js, CSS, and utility modules
