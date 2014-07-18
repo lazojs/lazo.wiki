@@ -41,7 +41,7 @@ itself is not usually sufficient. There needs to be some
 context and purpose with it, and it should be done
 against a specific branch.
 
-Try and stick to Marionette's existing coding conventions
+Try and stick to Lazo's existing coding conventions
 (we need to establish these).
 
 ## General Submission Guidelines
