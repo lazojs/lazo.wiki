@@ -17,7 +17,7 @@ To begin ensure that you have installed the project dev dependencies via:
 Lazo leverages [grunt-castle](https://github.com/walmartlabs/grunt-castle) for
 running client and server tests:
 
-  $ grunt castle
+    $ grunt castle
 
 ## Documentation Fixes
 
