@@ -5,20 +5,19 @@ Lazo is a [node module](https://npmjs.org/). Installing and creating a new Lazo 
 To install Lazo execute the following command:
 
 ```shell
-npm install -g lazo
+npm install -g --production lazo
 ```
 
-Next [create](#) a new application:
+Next clone [Lazo TodoMVC example](https://github.com/jstrimpel/lazojs-todomvc):
 
 ```shell
-lazo create application [target_directory/]application_directory_name
-# omitting the target directory name will create the application directory in the cwd
+git clone git@github.com:jstrimpel/lazojs-todomvc.git
 ```
 
-Finally [start](#) the new application:
+Finally start the new application:
 
 ```shell
-lazo start [target_directory/]application_directory_name
+lazo start TODOMVC_REPO_DIR
 ```
 
 You are done.
