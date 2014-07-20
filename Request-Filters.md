@@ -26,7 +26,8 @@ LAZO.app.addRequestFilter('.*', function (path, params, ctx, options) {
         path: '/'
     });
 
-    // return undefined; user continues to original route
+    // return undefined; user continues to original route unless another
+    // applied filter returns a redirect
     return options.success();
 });
 ```
