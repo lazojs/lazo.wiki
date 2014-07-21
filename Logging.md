@@ -1,5 +1,3 @@
-##Overview
-
 A simple logging utility is available on both client and server side through `LAZO.logger`.
 
 It supports four logging levels: _info_, _warn_, _error_ and _debug_.
