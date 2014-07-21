@@ -10,7 +10,7 @@ logger.error('Lorem ipsum dolor sit amet');
 logger.debug('Lorem ipsum dolor sit amet');
 ```
 
-Log levels can be changed during runtime.
+Logging levels can be changed during runtime.
 
 ```javascript
 logger.setLevel('warn');
