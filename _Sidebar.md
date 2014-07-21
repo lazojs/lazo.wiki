@@ -5,6 +5,7 @@
 [application.js](application.js)<br />
 [Configuration](Configuration)<br />
 [Configuration Providers](Configuration-Providers)<br />
+[Logging](Logging)<br />
 [Module Loader](Module-Loader)<br />
 [Assets](Assets)<br />
 [Combo Handling](Combo-Handling)<br />
