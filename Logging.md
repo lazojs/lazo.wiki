@@ -32,7 +32,7 @@ LAZO.logger.debug('json: %j', {foo:123, bar:456}); // json: {"foo":123,"bar":456
 
 The log messages are consumed by pluggable sinks, Lazo ships with two sinks: console sink and file sink (server-side only).
 
-###Customs sinks
+###Custom sinks
 
 A custom sink should provide a function that would take a formatted message as a single argument. A custom sink can be registered by calling `LAZO.logger.addSink`:
 
@@ -46,4 +46,19 @@ A sink can be de-registered by calling 'LAZO.logger.removeSink'.
 
 ```javascript
 LAZO.logger.removeSink('customSink');
+```
+
+###File sink
+
+The file sink must be configure and include by the application. The constructor takes an object with the following parameters: `filePath`, `maxFiles`, `maxSize` and `roll`.
+
+```javascript
+define(['l!fileSink'], function(FileSink) {
+  LAZO.logger.addSink('fileSink', new FileSink({
+        filePath: 'app.log', // defaults to 'lazojs.log'
+        maxFiles: 3, // defaults to '10'
+        maxSize: 100 * 1024 * 1024, // defaults to '10MB'
+        roll: false // defaults to 'true'
+  }));
+});
 ```
