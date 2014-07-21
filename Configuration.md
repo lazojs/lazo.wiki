@@ -15,7 +15,7 @@ response. A default layout can be defined in `app.json` as well `{ defaultLayout
 {
     // set up routes
     "routes": {
-        "":                 { "component": "home", "servers": ["default", "another_server"] },
+        "":                 { "component": "home", "servers": ["primary", "another_server"] },
         "here(/)":          "here",
         "there(/)":         "there#someAction",
         "everywhere(/)":    { "component": "everywhere", "layout": "fancy" },
