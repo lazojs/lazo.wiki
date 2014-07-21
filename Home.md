@@ -5,6 +5,7 @@
 * [application.js](wiki/application.js)
 * [Configuration](wiki/Configuration)
 * [Configuration Providers](wiki/Configuration-Providers)
+* [Logging](wiki/Logging)
 * [Module Loader](wiki/Module-Loader)
 * [Assets](wiki/Assets)
 * [Combo Handling](wiki/Combo-Handling)
