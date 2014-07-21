@@ -42,7 +42,7 @@ LAZO.logger.addSink('customSink', function(message) {
 });
 ```
 
-A sink can be de-registered by calling 'LAZO.logger.removeSink'.
+A sink can be de-registered by calling `LAZO.logger.removeSink`.
 
 ```javascript
 LAZO.logger.removeSink('customSink');
