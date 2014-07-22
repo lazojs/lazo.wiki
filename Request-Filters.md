@@ -15,7 +15,7 @@ LAZO.app.addRequestFilter('.*', function (path, params, ctx, options) {
     var sessionCookie = ctx.getCookie('session_token');
 
     // invalid session; user redirected to login route
-    if (!sessionToken && path !== 'login') {
+    if (!sessionCookie && path !== 'login') {
         return options.sucess('/login');
     }
 
