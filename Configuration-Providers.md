@@ -20,6 +20,7 @@ define(['lazoApp'], function (LazoApp) {
 
                 error: function (err) {
                     LAZO.logger.error('[app.initialize] Could not load env config', err);
+                    callback();
                 }
 
             });
