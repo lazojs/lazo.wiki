@@ -1,3 +1,5 @@
+Have a question? Want to keep up-to-date on changes and releases? Post questions to the [LazoJS Google Group](https://groups.google.com/forum/#!forum/lazojs) and follow [@lazojs](https://twitter.com/lazojs) on Twitter.
+
 * [Overview](wiki/Overview)
 * [Life Cycles](wiki/Life-Cycles)
 * [Getting Started](wiki/Getting-Started)
