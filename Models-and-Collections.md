@@ -44,6 +44,18 @@ optional `server` directory.
 Model instances are identified by their parameters. If a model is loaded with the same parameters hash
 as another model that was already loaded then a pointer to the loaded model is returned.
 
+Once a model has been loaded the parameters can be set directly on the model.
+
+```javascript
+// set a single parameter
+this.ctx.models.someModel.params.someParameter = 1;
+
+// reset all parameters
+this.ctx.models.someModel.params = {
+    someParameter: 1
+};
+```
+
 ### Loading a Model
 Models are loaded using the base Lazo controller methods `loadModel` and `loadCollection`.
 These methods proxy to their corresponding `LAZO.app` methods automatically passing the
