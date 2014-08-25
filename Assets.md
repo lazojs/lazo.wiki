@@ -61,7 +61,7 @@ this.ctx.assets.app.name;
 #### Template Output
 ```html
 <p>
-    <img src="/app/assets/carl.png" alt="Carl" />
+    <img src="/components/component_name/assets/en-US/carl.png" alt="Carl" />
     Carl is 101 years old.
 </p>
 ```
