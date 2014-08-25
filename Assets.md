@@ -32,7 +32,8 @@ The values for these properties are the file paths that are accessible from the 
 #### components/component_name/assets/strings.json
 ```javascript
 {
-    "age": 101
+    "age": 101,
+    "carl.png": "path/to/image/carl.png"
 }
 ```
 
