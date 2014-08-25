@@ -22,18 +22,18 @@ The values for these properties are the file paths that are accessible from the 
                 carl.png
 ```
 
-#### app/assets/strings.json
+#### app/assets/en-US/strings.json
 ```javascript
 {
     "name": "Carl"
 }
 ```
 
-#### components/component_name/assets/strings.json
+#### components/component_name/assets/en-US/strings.json
 ```javascript
 {
     "age": 101,
-    "carl.png": "path/to/image/carl.png"
+    "carl.png": "/components/component_name/assets/en-US/carl.png"
 }
 ```
 
