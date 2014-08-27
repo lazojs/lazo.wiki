@@ -1,9 +1,9 @@
 Lazo supports asset strings and files. Assets can be defined at the application or component level. You are free to
-define your own assets provider. The default implementation is described below.
+define your own assets plugin. The default implementation is described below.
 
-### Default Assets Provider
-The default assets provider checks for `assets` directories in each component folder and in the `app` folder. It then
-resolves to subdirectories using the `accept-language` header. In the examples below `en-US` is used. `strings.json`
+### Default Assets Plugin
+The default assets plugin checks for `assets` directories in each component folder and in the `app` folder. It then
+resolves to subdirectories using the `accept-language` header on the server and `navigator.language` in the browser. In the examples below `en-US` is used. `strings.json`
 is read into the assets property for the component or application. All other file names become assets property keys.
 The values for these properties are the file paths that are accessible from the client.
 
@@ -64,6 +64,12 @@ this.ctx.assets.app.name;
     Carl is 101 years old.
 </p>
 ```
+### Removing an Assets Plugin
+If your application is not leveraging assets then the default plugin (or any registered plugin) can be removed.
 
-### Defining a Custom Assets Provider
+```javascript
+LAZO.app.assets.removePlugin();
+```  
+
+### Defining a Custom Assets Plugin
 Check back later. Much, much later.
