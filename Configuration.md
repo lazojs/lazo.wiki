@@ -32,10 +32,12 @@ then server instances, including the `primary`, must be explicitly specified as 
 #### JavaScript and CSS
 Application level JavaScript and CSS can be defined using the `js` and `css` properties respectively.
 
+> JavaScript is loaded via  RequireJS. The `baseUrl` is the application root, so relative paths minus the file extension, '.js', will work in addition to absolute paths with the file extension, '.js'.
+
 ```javascript
 {
     "css": ["/app/client/application.css"],
-    "js": ["/app/client/applications.js"]
+    "js": ["app/client/someAppLevelCode"]
 }
 ```
 
