@@ -9,7 +9,7 @@ define(['lazoApp'], function (LazoApp) {
     return LazoApp.extend({
 
         initialize: function (callback) {
-            var jsonPlugin = new Config.JSONPlugin({
+            var jsonPlugin = new LAZO.config.JSONPlugin({
 
                 file: 'app/env.json',
 
