@@ -4,4 +4,4 @@ Below are the steps for releasing a new version of Lazo.
 2. [Tag release](https://github.com/walmartlabs/lazojs/releases/new) using version set in `package.json` and add release notes based on commits since the [last release](https://github.com/walmartlabs/lazojs/releases)
 3. Pull Lazo master in local repo
 4. `npm publish` from local repo
-5. Tweet release announcement
+5. Tweet release announcement using [Lazo Twitter account](https://twitter.com/lazojs)
