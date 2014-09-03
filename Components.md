@@ -191,7 +191,9 @@ define(['lazoCtl'], function (LazoCtl) {
             this.addChild('container_name', 'component_name', {
                 // query and path parameter are only passed to the root controller
                 // or the controller for a layout body
-                params: this.ctx.params,
+                ctx: {
+                    params: this.ctx.params
+                },
                 success: function (ctl) {
                     // you can add as many children as you like
                     // and use any library you want to make managing
