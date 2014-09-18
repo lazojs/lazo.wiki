@@ -1,6 +1,8 @@
 Lazo provides the ability to create utility end points that accept `GET` and `POST` requests.
 This functionality is useful for implementing features like file uploading.
 
+> The [crumb](Crumb) is required when `POST`ing.
+
 ### Creating a Server Utility
 Placing an AMD module named `utilActions.js` inside of a `component_name/server` or `app/server`
 directory creates a server utility. This module should return an object with at least one method that
