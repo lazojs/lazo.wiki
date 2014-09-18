@@ -1,11 +1,14 @@
 Lazo supports asset strings and files. Assets can be defined at the application or component level. You are free to
-define your own assets plugin. The default implementation is described below.
+define your own assets provider. The default implementation is described below.
 
-### Default Assets Plugin
-The default assets plugin checks for `assets` directories in each component folder and in the `app` folder. It then
-resolves to subdirectories using the `accept-language` header on the server and `navigator.language` in the browser. In the examples below `en-US` is used. `strings.json`
-is read into the assets property for the component or application. All other file names become assets property keys.
-The values for these properties are the file paths that are accessible from the client.
+> Assets are *_opt in_*. Assets can be enabled by setting an `assets` property to `true` in an application's `app.json` file.
+
+### Default Assets Provider
+The default assets provider checks for `assets` directories in each component folder and in the `app` folder. It then
+resolves to subdirectories using the `accept-language` header on the server and `navigator.languages` in the browser.
+In the examples below `en-US` is used. `strings.json` is read into the assets property for the component or application.
+All other file names become assets property keys. The values for these properties are the file paths that are accessible
+from the client.
 
 #### Directory Structure
 ```shell
@@ -37,17 +40,25 @@ The values for these properties are the file paths that are accessible from the 
 ```
 
 #### Accessing Assets
-Assets are part of a component's context. They are automatically serialized to a view's template context.
+Component assets are part of a component's context. They are automatically serialized to a view's template context.
 
 ```javascript
 // inside a view instance method
 this.ctl.ctx.assets.age;
-this.ctl.ctx.assets.app.name;
 
 // inside a controller instance method
 this.ctx.assets.age;
-this.ctx.assets.app.name;
 ```
+
+Application assets can be accessed using `LAZO.app.assets`.
+```javascript
+// inside a method
+this.ctx.assets.age;
+LAZO.app.assets.name;
+```
+
+> Application assets are only accessible within the context of a route request. Application assets are automatically
+serialized to view template rendering context, `assets.app`, so a component assets cannot have key name of `app`.
 
 ```html
 <!-- inside a view's template -->
@@ -64,12 +75,38 @@ this.ctx.assets.app.name;
     Carl is 101 years old.
 </p>
 ```
-### Removing an Assets Plugin
-If your application is not leveraging assets then the default plugin (or any registered plugin) can be removed.
+
+### Defining a Custom Assets Provider
+A custom assets provider can be defined by extending the `lazoAssets` module. The
+[assets resolver module](https://github.com/walmartlabs/lazojs/blob/master/lib/common/resolver/assets.js)
+is mixed into the `lazoAssets` module. These methods and properties are utilized by the default provider's
+`get` method.
 
 ```javascript
-LAZO.app.assets.removePlugin();
-```  
+define(['lazoAssets'], function (LazoAssets) {
 
-### Defining a Custom Assets Plugin
-Check back later. Much, much later.
+    'use strict';
+
+    return LazoAssets.extend({
+
+        // override locales for testing or an application that has a locale selector
+        getLocales: function (ctx) {
+            var locales = ctx.getCookie('locales');
+
+            if (locales) {
+                try {
+                    // example return value ['en-US', 'defaults']
+                    return JSON.parse(locales);
+                } catch (e) {
+                    // log error, throw warning, whatever you don't just swallow or I will come looking for you
+                }
+            }
+
+            return LazoAssets.prototype.getLocales.call(this, ctx);
+        }
+
+    });
+
+});
+
+```
