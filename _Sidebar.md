@@ -1,6 +1,7 @@
 [Overview](Overview)<br />
 [Life Cycles](Life-Cycles)<br />
 [Getting Started](Getting-Started)<br />
+[Application Generator](wiki/Application-Generator)<br />
 [Application Structure](Application-Structure)<br />
 [application.js](application.js)<br />
 [Configuration](Configuration)<br />

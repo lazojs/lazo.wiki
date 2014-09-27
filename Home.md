@@ -3,6 +3,7 @@ Have a question? Want to keep up-to-date on changes and releases? Post questions
 * [Overview](wiki/Overview)
 * [Life Cycles](wiki/Life-Cycles)
 * [Getting Started](wiki/Getting-Started)
+* [Application Generator](wiki/Application-Generator)
 * [Application Structure](wiki/Application-Structure)
 * [application.js](wiki/application.js)
 * [Configuration](wiki/Configuration)
