@@ -1,4 +1,4 @@
-> -**NOT RELEASED**_
+> **NOT RELEASED**
 
 Lazo creates the initial page response using an internal [Handlebars](http://handlebarsjs.com/) template. In some cases you
 might need to heavily modify the output of the initial page response. If you add `app/views/page.hbs` to your application Lazo

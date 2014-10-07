@@ -19,6 +19,7 @@
 [Crumb](Crumb)<br />
 [Server Setup](Server-Setup)<br />
 [Error Templates](Error-Templates)<br />
+[Page Template](Page-Template)<br />
 [Server Utilities](Server-Utilities)<br />
 [Node Modules](Node-Modules)<br />
 [Contributing](Contributing)

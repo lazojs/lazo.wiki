@@ -1,4 +1,4 @@
-> -**NOT RELEASED**_
+> **NOT RELEASED**
 
 [Hapi](http://hapijs.com/) powers the Lazo server by creating a [pack](http://hapijs.com/tutorials/packs) of Hapi servers
 that can be configured using [conf.json](Configuration#confjson). In some cases it might be necessary to have direct access
