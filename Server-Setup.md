@@ -3,9 +3,9 @@
 [Hapi](http://hapijs.com/) powers the Lazo server by creating a [pack](http://hapijs.com/tutorials/packs) of Hapi servers
 that can be configured using [conf.json](Configuration#confjson). In some cases it might be necessary to have direct access
 to this pack or Hapi itself. For instance, you might want to use a Hapi plugin like [Good](https://github.com/hapijs/good)
-for monitoring the Lazo server. This can be accomplished using the module `lazoServer`.
+for monitoring the Lazo server. This can be accomplished using the `lazoServer` module.
 
-### `lazoServer`
+### `lazoServer` Module
 The `lazoServer` base class module has two methods.
 
 > `app/server/server.js` should extend `lazoServer` (see examples below)
