@@ -14,10 +14,10 @@ To begin ensure that you have installed the project dev dependencies via:
 
     $ npm install
 
-Lazo leverages [grunt-castle](https://github.com/walmartlabs/grunt-castle) for
+Lazo leverages [intern](http://theintern.io/) for
 running client and server tests:
 
-    $ grunt castle
+    $ grunt test
 
 ## Documentation Fixes
 
@@ -40,6 +40,8 @@ seeing what you are trying to do. But a pull request in
 itself is not usually sufficient. There needs to be some
 context and purpose with it, and it should be done
 against a specific branch.
+
+> Code changes should be made off of the "development" branch in your fork and pull requests made against `walmartlabs/lazojs#development`.
 
 Try and stick to Lazo's existing coding conventions
 (we need to establish these).
