@@ -30,14 +30,14 @@ Link order can be modified by overriding the `lazoBundle` methods `sortCss` and 
 `lazoBundle`](wiki/Combo-Handling).
 
 ### Attributes
-Lazo sets default attribute values on these two types, but also provide APIs for modifying the link attribute values.
+Lazo sets default attribute values on link nodes, but it also provide APIs for modifying link attribute values.
 
 #### Component Level Link Augmenting
 Component links can be augmented using the `<controller>.augmentCssLink` and `<controller>.augmentImportLink` methods.
-These methods are called for every component link.
+Every other link pass through `augmentCssLink` and every import link passes through `augmentImportLink`.
 
 #### Route Level Link Augmenting
-Application links and component links can be modified by overriding the `lazoBundle` methods `sortCss` and `sortImports` by
+Both application and component links can be modified by overriding the `lazoBundle` methods `sortCss` and `sortImports` by
 extending [`lazoBundle`](wiki/Combo-Handling). These methods are passed an array of link objects. These arrays contain all
 application and component links for a route and are used to append the link nodes to the document for a route. These two APIs
 
