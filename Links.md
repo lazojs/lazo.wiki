@@ -1,7 +1,7 @@
 > APIs NOT RELEASED (features currently in #master)
 
 Lazo classifies links as [imports](wiki/Imports) and "others". Others being all other link
-[types](https://developer.mozilla.org/en-US/docs/Web/HTML/Link_types) with most common being `[rel=”stylesheet”]`.
+[types](https://developer.mozilla.org/en-US/docs/Web/HTML/Link_types) with most common being `[rel="stylesheet"]`.
 
 ### Links and Routes
 There are two supported levels of links in Lazo with the first level being application. Application links are defined in
