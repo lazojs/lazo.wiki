@@ -44,6 +44,12 @@ application and component links for a route and are used to append the link node
 ### Combo Handling
 The expected response from a custom [`<lazoBundle>.response`](wiki/Combo-Handling#response) method is:
 
-CODE_BLOCK
+```javascript
+{
+    javascript: []
+    css: [],
+    imports: []
+}
+```
 
 For more information on combo handling please see the [documentation](wiki/Combo-Handling).
