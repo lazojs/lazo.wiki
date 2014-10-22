@@ -8,15 +8,15 @@ browser supports HTML imports.
 Imports can be defined at the application and component level.
 
 #### Application Level
-Imports at the application level are defined in the `imports` property of [`app.json`](wiki/Configuration#javascript-and-links).
-For more information on import link definitions please refer to the [links](wiki/Links) documentation.
+Imports at the application level are defined in the `imports` property of [`app.json`](Configuration#javascript-and-links).
+For more information on import link definitions please refer to the [links](Links) documentation.
 
 #### Component Level
 Imports can be defined at the component level by adding an `imports` directory to a component’s directory. Lazo will treat every
-file with an extension of “.html” as an import and add a link node to the document when the component is used by a route.
+file with an extension of “.html” as an import and add a corresponding link node to the document when the component is used by a route.
 
 ### Getting a Reference to an Import
-There are two APIs for getting references to import nodes. Both APIs return a refernce to the node `import` property if the
+There are two APIs for getting references to import nodes. Both APIs return a reference to the node `import` property if the
 browser supports HTML imports otherwise it returns a reference to the link node itself.
 
 ```javascript
@@ -32,7 +32,7 @@ var someImport = <controller>.getImport('some-import');
 ### Resolving Import Links
 By default Lazo resolves import link nodes using the relative file path (see previous section code exmaples) and the node context/owner
 ("application" or "component_name"). This resolution pattern can be overridden when combo handling imports by extending
-[`lazoBundle`](wiki/Combo-Handling), specifically the `resolveImport` method.
+[`lazoBundle`](Combo-Handling), specifically the `resolveImport` method.
 
 ```javascript
 define(['lazoBundle', 'l!jquery', 'l!jquery.cookie'], function (LazoBundle) {
@@ -43,7 +43,7 @@ define(['lazoBundle', 'l!jquery', 'l!jquery.cookie'], function (LazoBundle) {
         return LAZO.isClient && 'import' in document.createElement('link');
     })();
 
-    LazoBundle.extend({
+    return LazoBundle.extend({
 
         resolveImport: function (relativePath, namespace) {
             // only allow call to be made from client; bail out, return null, and log a warning
