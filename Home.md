@@ -17,6 +17,8 @@ Have a question? Want to keep up-to-date on changes and releases? Post questions
 * [Views](wiki/Views)
 * [Templates](wiki/Templates)
 * [Layouts](wiki/Layouts)
+* [Imports](wiki/Imports)
+* [Links](wiki/Links)
 * [Request Filters](wiki/Request-Filters)
 * [Crumb](wiki/Crumb)
 * [Server Setup](wiki/Server-Setup)

@@ -77,7 +77,7 @@ define(['lazoBundler'], function (LazoBundler) {
 
         response: function (route, uri, callback) {
             // pretend there are files listed in the arrays
-            var bundles = { js: [], css: [] };
+            var bundles = { js: [], css: [], imports: [] };
             var self = this;
 
             for (var k in bundles) {
@@ -109,10 +109,55 @@ help determine `response` callback property values.
             "bundles": {
                 "js": ["app/bundles/home.js"],
                 "css": ["app/bundles/home.css"]
+                "imports": ["app/bundles/home.html"]
             }
         }
     }
 }
+
+#### sortCss
+This method can be used to modify and/or sort links before they are appended to the DOM.
+
+```javascript
+LazoBundler.extend({
+    sortCss: function (links) {
+        // let's wreak some havock on the UI
+        return _.shuffle(links);
+    }
+})
+```
+
+#### sortImports
+This method can be used to modify and/or sort import links before they are appended to the DOM.
+
+```javascript
+LazoBundler.extend({
+    sortImports: function (links) {
+        // let's wreak some havock on the UI
+        return _.shuffle(links);
+    }
+})
+```
+
+#### getComponentImports
+This method retrieves a list of import link files for a given component.
+
+```javascript
+// from inside another bundle method
+this.getComponentImports('home');
+```
+
+#### getComponentCss
+This method retrieves a list of link files for a given component.
+
+```javascript
+// from inside another bundle method
+this.getComponentCss('home');
+```
+
+#### resolveImport
+This method is used to resolve an import link node. For more information refer to the imports
+[documentation](Imports#resolving-import-links).
 
 // example combo handler
 define(['lazoBundler'], function (LazoBundler) {

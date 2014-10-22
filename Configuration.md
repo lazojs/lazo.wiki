@@ -29,7 +29,7 @@ A Route can be targeted at particular server instances. If a `servers` array pro
 the route is implicitly assigned to the `primary` server instance. If a `servers` array property _is_ provided
 then server instances, including the `primary`, must be explicitly specified as elements in the array.
 
-#### JavaScript and CSS
+#### JavaScript and Links
 Application level JavaScript and CSS can be defined using the `js` and `css` properties respectively.
 
 > JavaScript is loaded via  RequireJS. The `baseUrl` is the application root, so relative paths minus the file extension, '.js', will work in addition to absolute paths with the file extension, '.js'.
@@ -37,7 +37,8 @@ Application level JavaScript and CSS can be defined using the `js` and `css` pro
 ```javascript
 {
     "css": ["/app/client/application.css"],
-    "js": ["app/client/someAppLevelCode"]
+    "js": ["app/client/someAppLevelCode"],
+    "imports": ["/app/imports/someAppLevelImport.html"]
 }
 ```
 
