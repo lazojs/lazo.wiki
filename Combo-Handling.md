@@ -114,6 +114,7 @@ help determine `response` callback property values.
         }
     }
 }
+```
 
 #### sortCss
 This method can be used to modify and/or sort links before they are appended to the DOM.
