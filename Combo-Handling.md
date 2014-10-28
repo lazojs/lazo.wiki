@@ -160,6 +160,7 @@ this.getComponentCss('home');
 This method is used to resolve an import link node. For more information refer to the imports
 [documentation](Imports#resolving-import-links).
 
+```javascript
 // example combo handler
 define(['lazoBundler'], function (LazoBundler) {
 
@@ -169,7 +170,8 @@ define(['lazoBundler'], function (LazoBundler) {
 
         appBundles: {
             js: ['app/bundles/app.js'],
-            css: ['app/bundles/app.css']
+            css: ['app/bundles/app.css'],
+            imports: ['app/bundles/app.html']
         },
 
         response: function (route, uri, callback) {
@@ -181,7 +183,8 @@ define(['lazoBundler'], function (LazoBundler) {
 
             callback({
                 js: this.appBundles.concat(routeBundles.js),
-                css: this.appBundles.concat(routeBundles.css)
+                css: this.appBundles.concat(routeBundles.css),
+                imports: this.appBundles.concat(routeBundles.imports)
             });
         }
 
