@@ -1,5 +1,3 @@
-> APIs NOT RELEASED (features currently in #master)
-
 Lazo classifies links as [imports](Imports) and "others". Others being all other link
 [types](https://developer.mozilla.org/en-US/docs/Web/HTML/Link_types) with most common being `[rel="stylesheet"]`.
 
