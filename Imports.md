@@ -1,5 +1,3 @@
-> NOT RELEASED (features currently in #master)
-
 Lazo support HTML [imports](http://www.w3.org/TR/html-imports/) in the following capacity. It adds and removes
 import link nodes to the document, and provides references to these nodes and the node `import` properties if the
 browser supports HTML imports.
