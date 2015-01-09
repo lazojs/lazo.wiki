@@ -24,8 +24,8 @@ define(['lazoBundle'], function (LazoBundler) {
 
         // in a real application one would typically examine
         // the route and uri parameters then respond accordiningly
-        response: function (route, uri, callback) {
-            callback({
+        response: function (route, uri, options) {
+            options.success({
                 js: ['app/bundles/js/app.js', 'app/bundles/route_a.js'],
                 css: ['app/bundles/css/app.css', 'app/bundles/css/route_a.css']
             });
@@ -75,7 +75,7 @@ define(['lazoBundle'], function (LazoBundler) {
             return this.cdn + '/' + bundle;
         }
 
-        response: function (route, uri, callback) {
+        response: function (route, uri, options) {
             // pretend there are files listed in the arrays
             var bundles = { js: [], css: [], imports: [] };
             var self = this;
@@ -86,7 +86,7 @@ define(['lazoBundle'], function (LazoBundler) {
                 });
             }
 
-            callback(bundles);
+            options.success(bundles);
         }
 
     });
@@ -174,14 +174,14 @@ define(['lazoBundle'], function (LazoBundler) {
             imports: ['app/bundles/app.html']
         },
 
-        response: function (route, uri, callback) {
+        response: function (route, uri, options) {
             // in this case the route def has additional
             // properties that include the bundles, which
             // were created during a static build process,
             // to complete the request
             var routeBundles = this.getComponentDef(route).bundles;
 
-            callback({
+            options.success({
                 js: this.appBundles.concat(routeBundles.js),
                 css: this.appBundles.concat(routeBundles.css),
                 imports: this.appBundles.concat(routeBundles.imports)
