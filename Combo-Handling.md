@@ -16,7 +16,7 @@ Placing `app/bundle.js` in an application directory will extend the default comb
 
 ```javascript
 // example combo handler
-define(['lazoBundler'], function (LazoBundler) {
+define(['lazoBundle'], function (LazoBundler) {
 
     'use strict';
 
@@ -63,7 +63,7 @@ By default this returns the URL it was passed. It can be overridden and used to 
 are being set. A good used case is for prefixing URLs with a CDN host name.
 
 ```javascript
-define(['lazoBundler'], function (LazoBundler) {
+define(['lazoBundle'], function (LazoBundler) {
 
     'use strict';
 
@@ -162,7 +162,7 @@ This method is used to resolve an import link node. For more information refer t
 
 ```javascript
 // example combo handler
-define(['lazoBundler'], function (LazoBundler) {
+define(['lazoBundle'], function (LazoBundler) {
 
     'use strict';
 
